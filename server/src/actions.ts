@@ -6,7 +6,6 @@ import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk"
 import { asc, eq } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
-import { YUNNAN_DAY_META, YUNNAN_ENTRIES } from "./seed-data";
 
 const okResponse = z.object({ ok: z.literal(true) });
 
@@ -229,52 +228,11 @@ async function loadCollectionDetail(ctx: Ctx, collectionId: number) {
 export const Actions = {
   seedInitial: defineAction({
     description:
-      "Seeds the 云南之行 collection (17 entries, verbatim text from the finished page) the first time the platform is opened.",
+      "No-op kept for compatibility; the platform starts empty and collections are created by the user.",
     request: z.object({}),
     response: z.object({ seeded: z.boolean() }),
-    async handler(ctx) {
-      const db = ctx.db<typeof schema>();
-      const existing = await db.select().from(schema.collections);
-      if (existing.length > 0) return { seeded: false };
-      const inserted = await db
-        .insert(schema.collections)
-        .values({
-          name: "云南之行",
-          startDate: "2026-08-06",
-          endDate: "2026-08-12",
-          cover: "yunnan",
-          dayMetaJson: JSON.stringify(YUNNAN_DAY_META),
-        })
-        .returning({ id: schema.collections.id });
-      const colId = inserted[0]?.id;
-      if (!colId) throw new Error("seedInitial: insert returned no rows");
-      const now = new Date();
-      await db.insert(schema.entries).values(
-        YUNNAN_ENTRIES.map((e) => ({
-          collectionId: colId,
-          title: e.title,
-          occurredAt: e.occurredAt,
-          placeName: e.placeName,
-          body: e.body,
-          gcjLat: e.gcjLat,
-          gcjLng: e.gcjLng,
-          legacyPhotoCount: e.photoCount,
-          routeName: e.routeName ?? null,
-          routeHint: e.routeHint ?? null,
-          createdAt: now,
-          updatedAt: now,
-        })),
-      );
-      const snapshot = await buildSnapshot(ctx, colId);
-      await db
-        .update(schema.collections)
-        .set({
-          publishedSnapshot: JSON.stringify(snapshot),
-          publishedAt: new Date(),
-        })
-        .where(eq(schema.collections.id, colId));
-      ctx.invalidateQueries();
-      return { seeded: true };
+    async handler() {
+      return { seeded: false };
     },
   }),
 

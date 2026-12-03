@@ -1,11 +1,11 @@
 // 鸿雪旅行集 data model.
 //
-// collections — a 集 (one trip). 云南之行 is seeded as the first collection.
+// collections — a 集 (one trip).
 // entries     — a 篇 inside a collection, ordered by occurredAt.
 // photos      — user-uploaded photos (bytes in ctx.blobs) attached to an entry,
 //               with EXIF metadata read on the client at upload time.
 //
-// Times: occurredAt / takenAt are event-local ISO strings ("2026-08-06T10:31")
+// Times: occurredAt / takenAt are event-local ISO strings ("2025-01-02T09:30")
 // in Asia/Shanghai, stored and rendered as-is (no viewer conversion).
 // Coordinates: EXIF gives WGS84; maps use GCJ02. Both pairs are stored;
 // gcj* is what gets pinned.
@@ -17,10 +17,10 @@ export const collections = sqliteTable("collections", {
   name: text("name").notNull(),
   startDate: text("start_date").notNull(), // YYYY-MM-DD
   endDate: text("end_date").notNull(), // YYYY-MM-DD
-  // Build-time cover asset key ("yunnan") for the seeded collection; null for
-  // user-created collections (they render a typographic cover).
+  // Optional cover asset key for a collection; null renders a
+  // typographic cover.
   cover: text("cover"),
-  // JSON: [{date, title, subtitle}] — editorial day titles, seeded for 云南.
+  // JSON: [{date, title, subtitle}] — editorial day titles for the collection.
   dayMetaJson: text("day_meta_json"),
   // JSON snapshot of the generated journal page, frozen at publish time.
   publishedSnapshot: text("published_snapshot"),
@@ -44,7 +44,7 @@ export const entries = sqliteTable("entries", {
   wgsLat: real("wgs_lat"),
   wgsLng: real("wgs_lng"),
   altitude: real("altitude"),
-  // Photos that live in the finished static page (seeded skeleton only).
+  // Number of photos for this entry that live outside the app.
   legacyPhotoCount: integer("legacy_photo_count").notNull().default(0),
   // When set, this entry contributes a stop to the generated route.
   routeName: text("route_name"),

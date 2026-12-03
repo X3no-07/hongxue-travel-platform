@@ -138,7 +138,7 @@ export function EntryForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className="mt-1 w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5"
-          placeholder="比如：虎跳峡"
+          placeholder="比如：山顶日出"
         />
         {titleError ? (
           <p className="mt-1 text-sm text-(--accent)">{titleError}</p>
@@ -168,7 +168,7 @@ export function EntryForm({
             value={placeName}
             onChange={(e) => setPlaceName(e.target.value)}
             className="mt-1 w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5"
-            placeholder="比如：香格里拉虎跳峡景区 · 上虎跳"
+            placeholder="比如：古镇老街"
           />
         </div>
       </div>
@@ -223,7 +223,7 @@ export function EntryForm({
             value={latText}
             onChange={(e) => setLatText(e.target.value)}
             className="mt-1 w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5"
-            placeholder="27.1886"
+            placeholder="27.0000"
           />
         </div>
         <div>
@@ -236,7 +236,7 @@ export function EntryForm({
             value={lngText}
             onChange={(e) => setLngText(e.target.value)}
             className="mt-1 w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5"
-            placeholder="100.1139"
+            placeholder="100.0000"
           />
         </div>
       </div>

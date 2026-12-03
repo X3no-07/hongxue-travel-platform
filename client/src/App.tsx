@@ -6,7 +6,6 @@ import { api } from "./api";
 import { JournalView, buildMapUrl, type SnapshotEntry } from "./journal";
 import { EditorSection } from "./editor";
 import { formatDateRange } from "./lib";
-import yunnanCover from "./assets/yunnan-cover.jpg";
 
 const FIELDS = actionFields<typeof Actions>();
 
@@ -135,19 +134,11 @@ function Home({ open }: { open: (id: number) => void }) {
               className="block w-full text-left"
               aria-label={`打开${col.name}`}
             >
-              {col.cover === "yunnan" ? (
-                <img
-                  src={yunnanCover}
-                  alt="玉龙雪山"
-                  className="h-44 w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-28 items-center bg-(--surface) px-5">
-                  <span className="font-song text-3xl font-semibold text-(--accent)">
-                    {col.name}
-                  </span>
-                </div>
-              )}
+              <div className="flex h-28 items-center bg-(--surface) px-5">
+                <span className="font-song text-3xl font-semibold text-(--accent)">
+                  {col.name}
+                </span>
+              </div>
               <div className="p-5">
                 <h2 className="font-song text-[26px] font-semibold">
                   {col.name}
